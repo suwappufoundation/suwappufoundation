@@ -1,6 +1,6 @@
 # Suwappu Foundation
 
-A new way to swap — Suwappu is cross-chain DEX infrastructure for humans and AI agents, letting you swap across 14 chains via Telegram, WhatsApp, Discord, web, or programmatic API. See [suwappu.bot](https://suwappu.bot) and [docs.suwappu.bot](https://docs.suwappu.bot).
+A new way to swap — Suwappu is cross-chain DEX infrastructure for humans and AI agents, letting you swap across 40+ chains from Telegram, the web terminal, or a programmatic API. See [suwappu.bot](https://suwappu.bot) and [suwappu.bot/docs](https://suwappu.bot/docs).
 
 ## Overview
 
@@ -30,7 +30,7 @@ xdg-open index.html
 start index.html
 ```
 
-Or use a local server (useful for testing CSP headers):
+Or use a local server:
 
 ```bash
 # Python 3
@@ -64,7 +64,9 @@ Upload `index.html` to any static hosting provider:
 
 ### Change the Whitepaper Text
 
-Edit the `WHITEPAPER` constant inside the `<script>` tag in `index.html` (around line 230). The content is plain text with ASCII art formatting.
+Edit the text inside `<pre id="output">` in `index.html`. The script types out whatever it finds there, and visitors without JavaScript see the same text at once.
+
+Keep product claims in step with the product repository: chain and router counts come from `showcase/src/data/stats.generated.json`, and maturity from `docs/product-status.md`.
 
 ### Adjust Typing Speed
 
@@ -87,13 +89,14 @@ All styles are in the `<style>` block. Key CSS variables to look for:
 
 | Element | Property | Default |
 |---------|----------|---------|
-| Background | `background-color` | `#0a0a0a` |
+| Page background | `background-color` | `#000` |
+| Terminal background | `background-color` | `#0a0a0a` |
 | Text / Accent | `color`, `border-color` | `#00ff41` |
 | Glow effect | `box-shadow` | `rgba(0, 255, 65, ...)` |
 
 ### Change the CTA Link
 
-Find the join link in the `handleChoice` function and update the URL:
+The links under "Launch Suwappu" are plain HTML in `<nav id="launch">`. The one shown after pressing `J` is in the `handleChoice` function:
 
 ```javascript
 link.href = 'https://suwappu.bot';
@@ -101,7 +104,7 @@ link.href = 'https://suwappu.bot';
 
 ### Add Meta / Social Images
 
-Add an `og:image` and `twitter:image` meta tag in the `<head>`:
+Add an `og:image` and `twitter:image` meta tag in the `<head>`, and set `twitter:card` back to `summary_large_image`:
 
 ```html
 <meta property="og:image" content="https://yourdomain.com/og-image.png">
@@ -112,7 +115,8 @@ Add an `og:image` and `twitter:image` meta tag in the `<head>`:
 
 - Users who prefer reduced motion see the full content instantly (no typing animation)
 - All interactive elements are keyboard-accessible
-- Screen readers announce content updates via `aria-live`
+- The reply to your choice is announced to screen readers through a `role="status"` region
+- Browser shortcuts such as Ctrl+S are left alone
 - Visual controls (Skip, Speed, Restart) complement keyboard shortcuts
 
 ## License
