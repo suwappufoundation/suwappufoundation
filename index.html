@@ -7,19 +7,19 @@
 
     <!-- SEO -->
     <title>Suwappu — Cross-Chain DEX Infrastructure for Humans and AI Agents</title>
-    <meta name="description" content="Suwappu is cross-chain DEX infrastructure: swap across 40+ chains from Telegram, the web terminal, or an API built for autonomous agents (REST, MCP, A2A).">
+    <meta name="description" content="Suwappu is cross-chain DEX infrastructure: swap across 40+ chains from Telegram and the web terminal, or 18 through an API built for autonomous agents.">
     <meta name="keywords" content="DeFi, cross-chain, swap, DEX, Telegram bot, AI agents, Suwappu">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Suwappu — Cross-Chain DEX Infrastructure for Humans and AI Agents">
-    <meta property="og:description" content="Swap across 40+ chains from Telegram, the web terminal, or an API built for autonomous agents (REST · MCP · A2A).">
+    <meta property="og:description" content="Swap across 40+ chains from Telegram and the web terminal, or 18 through an API built for autonomous agents.">
     <meta property="og:url" content="https://suwappu.bot">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Suwappu — Cross-Chain DEX Infrastructure for Humans and AI Agents">
-    <meta name="twitter:description" content="Swap across 40+ chains from Telegram, the web terminal, or an API built for autonomous agents (REST · MCP · A2A).">
+    <meta name="twitter:description" content="Swap across 40+ chains from Telegram and the web terminal, or 18 through an API built for autonomous agents.">
 
     <style>
         *, *::before, *::after {
@@ -107,7 +107,6 @@
             padding: 20px;
             height: 70vh;
             overflow-y: auto;
-            scroll-behavior: smooth;
         }
         
         .terminal-body:focus {
@@ -294,7 +293,7 @@
                 height: 60vh;
             }
             .logo {
-                font-size: 9px;
+                font-size: 8px;
             }
         }
     </style>
@@ -320,38 +319,53 @@
                                | |    | |
                                |_|    |_|</pre>
                 <!-- The script types out whatever is in here, so the text also works without JavaScript. -->
-                <pre id="output">Cross-chain DEX infrastructure for humans and AI agents
-=======================================================
+                <pre id="output">Cross-chain DEX infrastructure
+for humans and AI agents
+==============================
 
 [What it is]
-Suwappu lets you swap across 40+ chains (EVM networks, Solana,
-TRON, Starknet and more) from wherever you already are:
- • Telegram
- • Web terminal
- • REST API, MCP, A2A or the SDK
+Swap across EVM networks, Solana,
+TRON, Starknet and more:
+ • 40+ chains from Telegram and the
+   web terminal
+ • 18 chains through the agent API
+   (REST, MCP or the SDK)
 
 [Under the hood]
- > 20+ routing integrations, enabled per chain, including CoW,
-   Li.Fi, Socket, Jupiter, CCTP, Across, Wormhole, LayerZero
-   and CCIP
- > You choose custody: take an unsigned transaction and sign it
-   yourself, or use a managed wallet that Suwappu signs for
+ > 20+ routing integrations, enabled
+   per chain, including CoW, Li.Fi,
+   Socket, Jupiter, CCTP, Across,
+   Wormhole, LayerZero and CCIP
+ > You choose custody: sign an
+   unsigned transaction yourself, or
+   use a managed wallet that Suwappu
+   signs for
 
 [Built for agents, not just humans]
- > MCP   https://api.suwappu.bot/mcp (hosted, nothing to install)
-         Swaps come back unsigned. It never moves funds itself.
- > A2A   natural-language quotes, prices and discovery
- > SDK   npm install @suwappu/sdk (TypeScript)
-         Python: from source only, not published on PyPI
+ > MCP, hosted, nothing to install:
+   https://api.suwappu.bot/mcp
+   Swaps come back unsigned for you
+   to sign.
+ > A2A: natural-language quotes and
+   discovery
+ > SDK for TypeScript:
+   npm install @suwappu/sdk
+   Python: from source only, not
+   published on PyPI
 
 [Plans]
- • Free: every chain, plus agent API, SDK and MCP access
- • Pro: lower fees, limit orders, DCA, sniping, copy trading
- • Premium: lower fees again, higher API limits
- • Enterprise: organization accounts, roles, scoped API keys
- Fees and limits: https://suwappu.bot/pricing
+ • Free: every chain, plus agent API,
+   SDK and MCP access
+ • Pro: lower fees, limit orders, DCA,
+   sniping, copy trading
+ • Premium: lower fees again, higher
+   API limits
+ • Enterprise: organization accounts,
+   roles, scoped API keys
+ Fees and limits:
+ https://suwappu.bot/pricing
 </pre>
-                <div id="response" role="status"></div>
+                <div id="response" role="status" tabindex="-1"></div>
                 <div class="command" aria-hidden="true"><span id="choice"></span><span class="cursor">█</span></div>
             </div>
         </section>
@@ -423,11 +437,12 @@ TRON, Starknet and more) from wherever you already are:
             function typeWriter() {
                 if (charIndex < WHITEPAPER.length) {
                     isTyping = true;
+                    // Follow the text only while the reader is at the bottom, so they can scroll up
+                    const following = terminalBody.scrollHeight - terminalBody.scrollTop - terminalBody.clientHeight < 30;
                     output.textContent += WHITEPAPER.charAt(charIndex);
                     charIndex++;
                     
-                    // Scroll within terminal body
-                    terminalBody.scrollTop = terminalBody.scrollHeight;
+                    if (following) terminalBody.scrollTop = terminalBody.scrollHeight;
                     
                     typingTimeout = setTimeout(typeWriter, getDelay());
                 } else {
@@ -480,6 +495,7 @@ TRON, Starknet and more) from wherever you already are:
             function handleChoice(choice) {
                 if (choiceMade) return;
                 choiceMade = true;
+                const focusWasOnButton = choiceButtons.contains(document.activeElement);
 
                 instructions.classList.add('hidden');
                 choiceButtons.classList.remove('visible');
@@ -495,6 +511,8 @@ TRON, Starknet and more) from wherever you already are:
                 }
 
                 terminalBody.scrollTop = terminalBody.scrollHeight;
+                // The button that had focus is now hidden, so continue from the reply
+                if (focusWasOnButton) response.focus({ preventScroll: true });
             }
 
             $('btn-skip').addEventListener('click', skipTyping);
