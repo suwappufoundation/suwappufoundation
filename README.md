@@ -1,6 +1,6 @@
 # Suwappu Foundation
 
-A new way to swap — Suwappu is cross-chain DEX infrastructure for humans and AI agents, letting you swap across 40+ chains from Telegram, the web terminal, or a programmatic API. See [suwappu.bot](https://suwappu.bot) and [suwappu.bot/docs](https://suwappu.bot/docs).
+A new way to swap — Suwappu is cross-chain DEX infrastructure for humans and AI agents, letting you swap across 40+ chains from Telegram and the web terminal, or 18 through the agent API. See [suwappu.bot](https://suwappu.bot) and [suwappu.bot/docs](https://suwappu.bot/docs).
 
 ## Overview
 
@@ -66,7 +66,7 @@ Upload `index.html` to any static hosting provider:
 
 Edit the text inside `<pre id="output">` in `index.html`. The script types out whatever it finds there, and visitors without JavaScript see the same text at once.
 
-Keep product claims in step with the product repository: chain and router counts come from `showcase/src/data/stats.generated.json`, and maturity from `docs/product-status.md`.
+Keep product claims in step with the product repository: chain and router counts come from `showcase/src/data/stats.generated.json` (use `agentApiChains`, not `platformChains`, for the API, MCP and SDK), and maturity from `docs/product-status.md`.
 
 ### Adjust Typing Speed
 
@@ -117,6 +117,7 @@ Add an `og:image` and `twitter:image` meta tag in the `<head>`, and set `twitter
 - All interactive elements are keyboard-accessible
 - The reply to your choice is announced to screen readers through a `role="status"` region
 - Browser shortcuts such as Ctrl+S are left alone
+- After choosing with a button, keyboard focus moves to the reply
 - Visual controls (Skip, Speed, Restart) complement keyboard shortcuts
 
 ## License
