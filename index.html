@@ -3,61 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline';">
-    
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+
     <!-- SEO -->
     <title>Suwappu — Cross-Chain DEX Infrastructure for Humans and AI Agents</title>
-    <meta name="description" content="Suwappu is cross-chain DEX infrastructure: swap across 14 chains via Telegram, WhatsApp, Discord, web, or API — with first-class support for autonomous agents.">
+    <meta name="description" content="Suwappu is cross-chain DEX infrastructure: swap across 40+ chains from Telegram, the web terminal, or an API built for autonomous agents (REST, MCP, A2A).">
     <meta name="keywords" content="DeFi, cross-chain, swap, DEX, Telegram bot, AI agents, Suwappu">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Suwappu — Cross-Chain DEX Infrastructure for Humans and AI Agents">
-    <meta property="og:description" content="Swap across 14 chains via Telegram, WhatsApp, Discord, web, or programmatic API — with first-class support for autonomous agents (REST · MCP · A2A).">
+    <meta property="og:description" content="Swap across 40+ chains from Telegram, the web terminal, or an API built for autonomous agents (REST · MCP · A2A).">
     <meta property="og:url" content="https://suwappu.bot">
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Suwappu — Cross-Chain DEX Infrastructure for Humans and AI Agents">
-    <meta name="twitter:description" content="Swap across 14 chains via Telegram, WhatsApp, Discord, web, or programmatic API — with first-class support for autonomous agents (REST · MCP · A2A).">
+    <meta name="twitter:description" content="Swap across 40+ chains from Telegram, the web terminal, or an API built for autonomous agents (REST · MCP · A2A).">
 
     <style>
         *, *::before, *::after {
             box-sizing: border-box;
         }
         
-        body, html {
+        body {
             margin: 0;
-            padding: 0;
             min-height: 100vh;
             background-color: #000;
-            color: #00ff00;
+            color: #00ff41;
             font-family: 'Courier New', monospace;
             font-size: 14px;
             line-height: 1.4;
         }
-        .container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            padding: 20px;
-        }
-        .terminal {
-            width: 95%;
-            max-width: 600px;
-            background-color: #000;
-            border: 2px solid #00ff00;
-            border-radius: 10px;
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
             overflow: hidden;
-            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+            clip-path: inset(50%);
+            white-space: nowrap;
         }
-        .terminal-header {
-            background-color: #00ff00;
-            color: #000;
-            padding: 5px 10px;
-            font-weight: bold;
-            text-decoration: none;
+
+        .skip-link {
+            position: absolute;
+            top: -60px;
+            left: 8px;
+            padding: 8px 12px;
+            background: #00ff41;
+            color: #0a0a0a;
+            z-index: 1;
         }
         .skip-link:focus {
             top: 0;
@@ -120,10 +115,14 @@
             outline-offset: -2px;
         }
         
+        .logo {
+            margin: 0 0 12px;
+            font-family: inherit;
+            line-height: 1.15;
+        }
+
         .command {
             margin-bottom: 10px;
-            display: flex;
-            align-items: center;
         }
         .command::before {
             content: "$ ";
@@ -160,6 +159,9 @@
         }
         
         /* Controls */
+        .controls[hidden] {
+            display: none;
+        }
         .controls {
             display: flex;
             flex-wrap: wrap;
@@ -257,155 +259,145 @@
         a:hover,
         a:focus {
             color: #ffffff;
-            outline: none;
         }
-        .widget-container {
-            background-color: #000;
-            border: 2px solid #00ff00;
-            border-radius: 10px;
+        .launch {
+            width: 100%;
+            max-width: 700px;
+            margin-top: 20px;
             padding: 20px;
-            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
-        }
-        .widget-title {
-            color: #00ff00;
-            font-family: 'Courier New', monospace;
-            font-size: 16px;
-            font-weight: bold;
+            border: 2px solid #00ff41;
+            border-radius: 12px;
             text-align: center;
-            margin-bottom: 15px;
         }
-        .suwappu-widget {
-            border: 1px solid #00ff00;
-            border-radius: 8px;
+        .launch h2 {
+            margin: 0 0 12px;
+            font-size: 16px;
+        }
+        .launch ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .launch li {
+            margin-top: 10px;
         }
 
-        /* Media query for mobile screens */
         @media (max-width: 600px) {
-            body, html {
+            body {
                 font-size: 12px;
             }
-            .container {
+            main {
                 padding: 10px;
-                gap: 15px;
-            }
-            .terminal {
-                width: 100%;
-                max-width: 100%;
-                border-radius: 0;
-            }
-            .terminal {
-                max-width: 100%;
-                border-radius: 0;
-                border-left: none;
-                border-right: none;
             }
             .terminal-body {
                 padding: 10px;
                 height: 60vh;
             }
-            .widget-container {
-                width: 100%;
-                padding: 15px;
-            }
-            .suwappu-widget {
-                width: 100% !important;
-                height: 400px !important;
+            .logo {
+                font-size: 9px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="terminal">
-            <div class="terminal-header">
+    <a class="skip-link" href="#launch">Skip to links</a>
+    <main>
+        <h1 class="visually-hidden">Suwappu</h1>
+
+        <section class="terminal" aria-label="About Suwappu">
+            <div class="terminal-header" aria-hidden="true">
                 <span>suwappu_terminal</span>
-                <span>root@defi</span>
+                <span class="terminal-dots"><span></span><span></span><span></span></span>
             </div>
-            <div class="terminal-body" id="terminal-body">
-                <div class="command prompt">cat suwappu_whitepaper.txt</div>
-                <div class="output" id="output"></div>
-                <div class="command prompt" id="command-prompt"><span id="cursor" class="blink">█</span></div>
+            <div class="terminal-body" id="terminal-body" tabindex="0" role="region" aria-label="Suwappu overview">
+                <div class="command" aria-hidden="true">cat suwappu_whitepaper.txt</div>
+                <pre class="logo" aria-hidden="true"> _____
+/  ___|
+\ `--.  _   _ __      __  __ _  _ __   _ __   _   _
+ `--. \| | | |\ \ /\ / / / _` || '_ \ | '_ \ | | | |
+/\__/ /| |_| | \ V  V / | (_| || |_) || |_) || |_| |
+\____/  \__,_|  \_/\_/   \__,_|| .__/ | .__/  \__,_|
+                               | |    | |
+                               |_|    |_|</pre>
+                <!-- The script types out whatever is in here, so the text also works without JavaScript. -->
+                <pre id="output">Cross-chain DEX infrastructure for humans and AI agents
+=======================================================
+
+[What it is]
+Suwappu lets you swap across 40+ chains (EVM networks, Solana,
+TRON, Starknet and more) from wherever you already are:
+ • Telegram
+ • Web terminal
+ • REST API, MCP, A2A or the SDK
+
+[Under the hood]
+ > 20+ routing integrations, enabled per chain, including CoW,
+   Li.Fi, Socket, Jupiter, CCTP, Across, Wormhole, LayerZero
+   and CCIP
+ > You choose custody: take an unsigned transaction and sign it
+   yourself, or use a managed wallet that Suwappu signs for
+
+[Built for agents, not just humans]
+ > MCP   https://api.suwappu.bot/mcp (hosted, nothing to install)
+         Swaps come back unsigned. It never moves funds itself.
+ > A2A   natural-language quotes, prices and discovery
+ > SDK   npm install @suwappu/sdk (TypeScript)
+         Python: from source only, not published on PyPI
+
+[Plans]
+ • Free: every chain, plus agent API, SDK and MCP access
+ • Pro: lower fees, limit orders, DCA, sniping, copy trading
+ • Premium: lower fees again, higher API limits
+ • Enterprise: organization accounts, roles, scoped API keys
+ Fees and limits: https://suwappu.bot/pricing
+</pre>
+                <div id="response" role="status"></div>
+                <div class="command" aria-hidden="true"><span id="choice"></span><span class="cursor">█</span></div>
             </div>
+        </section>
+
+        <div class="controls" id="controls" role="group" aria-label="Typing controls" hidden>
+            <button type="button" class="control-btn" id="btn-skip">Skip</button>
+            <button type="button" class="control-btn" id="btn-slow" aria-pressed="false">Slow</button>
+            <button type="button" class="control-btn" id="btn-normal" aria-pressed="true">Normal</button>
+            <button type="button" class="control-btn" id="btn-fast" aria-pressed="false">Fast</button>
+            <button type="button" class="control-btn" id="btn-restart">Restart</button>
         </div>
 
-        <div class="widget-container">
-            <div class="widget-title">// LAUNCH SUWAPPU //</div>
-            <div class="suwappu-widget" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;padding:1.5rem;">
-                <p>Swap across 14 chains via Telegram, WhatsApp, Discord, web terminal, or programmatic API.</p>
-                <a href="https://suwappu.bot" target="_blank" rel="noopener noreferrer">suwappu.bot</a>
-                <a href="https://docs.suwappu.bot" target="_blank" rel="noopener noreferrer">docs.suwappu.bot</a>
-                <a href="https://www.npmjs.com/package/@suwappu/sdk" target="_blank" rel="noopener noreferrer">npm i @suwappu/sdk</a>
-            </div>
+        <div class="instructions hidden" id="instructions">
+            Press <kbd>J</kbd> to join or <kbd>S</kbd> to stay
         </div>
-    </div>
+        <div class="choice-buttons" id="choice-buttons">
+            <button type="button" class="choice-btn" id="btn-join">Join Suwappu</button>
+            <button type="button" class="choice-btn" id="btn-stay">Stay here</button>
+        </div>
+
+        <nav class="launch" id="launch" aria-labelledby="launch-title">
+            <h2 id="launch-title">Launch Suwappu</h2>
+            <ul>
+                <li><a href="https://suwappu.bot">suwappu.bot</a></li>
+                <li><a href="https://terminal.suwappu.bot">Web terminal</a></li>
+                <li><a href="https://t.me/suwappu_bot">Telegram bot (@suwappu_bot)</a></li>
+                <li><a href="https://suwappu.bot/docs">Developer docs</a></li>
+                <li><a href="https://www.npmjs.com/package/@suwappu/sdk">TypeScript SDK on npm</a></li>
+            </ul>
+        </nav>
+    </main>
 
     <script>
         (function() {
             'use strict';
             
-            const WHITEPAPER = ` _____                                       
-/  ___|                                      
-\\ \`--.  _   _ __      __  __ _  _ __   _ __  _   _ 
- \`--. \\| | | |\\ \\ /\\ / / / _\` || '_ \\ | '_ \\| | | |
-/\\__/ /| |_| | \\ V  V / | (_| || |_) || |_) | |_| |
-\\____/  \\__,_|  \\_/\\_/   \\__,_|| .__/ | .__/ \\__,_|
-                               | |    | |         
-                               |_|    |_|         
-===============================================
-   Cross-Chain DEX Infrastructure for Humans
-             and AI Agents
-===============================================
+            const $ = (id) => document.getElementById(id);
+            const output = $('output');
+            const response = $('response');
+            const choiceEcho = $('choice');
+            const terminalBody = $('terminal-body');
+            const instructions = $('instructions');
+            const choiceButtons = $('choice-buttons');
 
-[What it is]
-Suwappu lets you swap across 14 chains — 12 EVM + Solana + TRON — from
-wherever you already are:
- • Telegram
- • WhatsApp
- • Discord
- • Web terminal
- • Mobile
+            const WHITEPAPER = output.textContent;
 
-[Under the hood]
- > 10+ routed liquidity providers (CoW, Li.Fi, Socket, Jupiter, CCTP,
-   Across, Wormhole, LayerZero, CCIP)
- > Non-custodial execution
- > REST API with 50+ endpoints
-
-[Built for agents, not just humans]
-Suwappu ships an agent-native surface alongside the consumer bot:
-
- ┌────────────────────────┐ ┌─────────────────┐ ┌─────────────┐
- │ MCP server              │ │ A2A protocol    │ │ TS + Python │
- │ (npx @suwappu/mcp-server)│ │                 │ │ SDKs        │
- └────────────────────────┘ └─────────────────┘ └─────────────┘
-
-[The product line]
- • Suwappu — the free, consumer cross-chain swap bot.
- • Suwappu Pro — perps, copy-trading, sniping, DCA, alerts, and the
-   full SDK surface for building automated strategies.
- • Suwappu Enterprise — post-quantum cross-chain settlement, KYC/AML
-   screening, scoped API keys, audit logging, usage-based billing.
-
-[Choose your path]
-   [S]tay and keep reading
-   [J]oin Suwappu
-`;
-
-            // DOM elements
-            const output = document.getElementById('output');
-            const cursor = document.getElementById('cursor');
-            const commandPrompt = document.getElementById('command-prompt');
-            const terminalBody = document.getElementById('terminal-body');
-            const instructions = document.getElementById('instructions');
-            const choiceButtons = document.getElementById('choice-buttons');
-            const btnJoin = document.getElementById('btn-join');
-            const btnStay = document.getElementById('btn-stay');
-            const btnSkip = document.getElementById('btn-skip');
-            const btnSlow = document.getElementById('btn-slow');
-            const btnNormal = document.getElementById('btn-normal');
-            const btnFast = document.getElementById('btn-fast');
-            const btnRestart = document.getElementById('btn-restart');
-            
             // State
             let charIndex = 0;
             let typingTimeout = null;
@@ -447,116 +439,77 @@ Suwappu ships an agent-native surface alongside the consumer bot:
                 isTyping = false;
                 charIndex = WHITEPAPER.length;
                 output.textContent = WHITEPAPER;
-                cursor.style.display = 'inline-block';
+                output.removeAttribute('aria-busy');
+                if (choiceMade) return;
                 instructions.classList.remove('hidden');
                 choiceButtons.classList.add('visible');
-                terminalBody.scrollTop = terminalBody.scrollHeight;
-                
-                // Focus the terminal for keyboard input
-                terminalBody.focus();
             }
-            
-            function skipTyping() {
-                if (typingTimeout) {
-                    clearTimeout(typingTimeout);
-                    typingTimeout = null;
-                }
-                finishTyping();
-            }
-            
-            function restart() {
-                if (typingTimeout) {
-                    clearTimeout(typingTimeout);
-                    typingTimeout = null;
-                }
-                
+
+            function start() {
+                clearTimeout(typingTimeout);
                 charIndex = 0;
-                isTyping = false;
                 choiceMade = false;
-                output.textContent = '';
-                cursor.style.display = 'inline-block';
-                commandPrompt.innerHTML = '<span id="cursor" class="cursor" aria-hidden="true">█</span>';
+                response.textContent = '';
+                choiceEcho.textContent = '';
                 instructions.classList.add('hidden');
                 choiceButtons.classList.remove('visible');
-                
-                // Remove any response elements added after choices
-                const responses = terminalBody.querySelectorAll(':scope > div[style]');
-                responses.forEach(el => el.remove());
-                
+                terminalBody.scrollTop = 0;
+
                 if (prefersReducedMotion) {
                     finishTyping();
                 } else {
+                    output.textContent = '';
+                    output.setAttribute('aria-busy', 'true');
                     typeWriter();
                 }
             }
-            
+
+            function skipTyping() {
+                clearTimeout(typingTimeout);
+                finishTyping();
+            }
+
             function setSpeed(newSpeed) {
                 speed = newSpeed;
                 
-                // Update button states
-                btnSlow.setAttribute('aria-pressed', newSpeed === 'slow');
-                btnNormal.setAttribute('aria-pressed', newSpeed === 'normal');
-                btnFast.setAttribute('aria-pressed', newSpeed === 'fast');
+                ['slow', 'normal', 'fast'].forEach((name) => {
+                    $('btn-' + name).setAttribute('aria-pressed', String(name === newSpeed));
+                });
             }
-            
+
             function handleChoice(choice) {
                 if (choiceMade) return;
                 choiceMade = true;
-                
+
                 instructions.classList.add('hidden');
                 choiceButtons.classList.remove('visible');
-                
-                // Update prompt to show chosen key
-                commandPrompt.textContent = choice;
-                
-                // Create response
-                const response = document.createElement('div');
-                response.style.marginTop = '20px';
-                
-                if (choice === 'j') {
-                    const text1 = document.createTextNode('Welcome to Suwappu.\n\nStart swapping across 14 chains right now:\n');
+                choiceEcho.textContent = choice;
 
+                if (choice === 'j') {
                     const link = document.createElement('a');
                     link.href = 'https://suwappu.bot';
-                    link.target = '_blank';
-                    link.rel = 'noopener noreferrer';
-                    link.textContent = 'https://suwappu.bot';
-
-                    const text2 = document.createTextNode('\n\nThanks for choosing Suwappu.');
-
-                    response.appendChild(text1);
-                    response.appendChild(link);
-                    response.appendChild(text2);
+                    link.textContent = 'suwappu.bot';
+                    response.append('Welcome to Suwappu. Start swapping at ', link);
                 } else {
-                    response.textContent = 'No problem — the terminal will be here when you\'re ready.';
+                    response.textContent = 'No problem. The terminal will be here when you\'re ready.';
                 }
-                
-                // Add response after output
-                output.parentNode.insertBefore(response, commandPrompt);
-                
-                // Add new prompt
-                const newPrompt = document.createElement('div');
-                newPrompt.className = 'command';
-                newPrompt.innerHTML = '<span class="cursor" aria-hidden="true">█</span>';
-                commandPrompt.innerHTML = '';
-                commandPrompt.appendChild(newPrompt.firstChild);
-                
+
                 terminalBody.scrollTop = terminalBody.scrollHeight;
             }
-            
-            // Event listeners
-            btnSkip.addEventListener('click', skipTyping);
-            btnRestart.addEventListener('click', restart);
-            btnSlow.addEventListener('click', () => setSpeed('slow'));
-            btnNormal.addEventListener('click', () => setSpeed('normal'));
-            btnFast.addEventListener('click', () => setSpeed('fast'));
-            btnJoin.addEventListener('click', () => handleChoice('j'));
-            btnStay.addEventListener('click', () => handleChoice('s'));
-            
+
+            $('btn-skip').addEventListener('click', skipTyping);
+            $('btn-restart').addEventListener('click', start);
+            ['slow', 'normal', 'fast'].forEach((name) => {
+                $('btn-' + name).addEventListener('click', () => setSpeed(name));
+            });
+            $('btn-join').addEventListener('click', () => handleChoice('j'));
+            $('btn-stay').addEventListener('click', () => handleChoice('s'));
+
             // Keyboard handler (using keydown instead of deprecated keypress)
             document.addEventListener('keydown', function(event) {
-                if (choiceMade) return;
-                
+                // Leave browser and assistive-technology shortcuts such as Ctrl+S alone
+                if (choiceMade || event.ctrlKey || event.metaKey || event.altKey) return;
+
                 const key = event.key.toLowerCase();
                 
                 if (!isTyping && (key === 'j' || key === 's')) {
@@ -565,15 +518,8 @@ Suwappu ships an agent-native surface alongside the consumer bot:
                 }
             });
             
-            // Initialize
-            instructions.classList.add('hidden');
-            
-            if (prefersReducedMotion) {
-                // Skip animation for users who prefer reduced motion
-                finishTyping();
-            } else {
-                typeWriter();
-            }
+            $('controls').hidden = prefersReducedMotion;
+            start();
         })();
     </script>
 </body>
